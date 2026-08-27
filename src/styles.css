@@ -1,0 +1,353 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Telugu", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-saffron: var(--saffron);
+  --color-saffron-foreground: var(--saffron-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-surface: var(--surface);
+  --color-surface-foreground: var(--surface-foreground);
+}
+
+:root {
+  --radius: 1rem;
+  /* Warm paper base with deep indigo ink and saffron accents. */
+  --background: oklch(0.982 0.012 84);
+  --foreground: oklch(0.235 0.052 275);
+  --card: oklch(1 0.004 84);
+  --card-foreground: oklch(0.235 0.052 275);
+  --popover: oklch(1 0.004 84);
+  --popover-foreground: oklch(0.235 0.052 275);
+  --primary: oklch(0.38 0.14 274);
+  --primary-foreground: oklch(0.985 0.01 84);
+  --secondary: oklch(0.945 0.026 84);
+  --secondary-foreground: oklch(0.3 0.06 275);
+  --muted: oklch(0.947 0.018 84);
+  --muted-foreground: oklch(0.47 0.035 275);
+  --accent: oklch(0.93 0.055 78);
+  --accent-foreground: oklch(0.3 0.09 55);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.985 0.01 84);
+  --border: oklch(0.9 0.024 82);
+  --input: oklch(0.9 0.024 82);
+  --ring: oklch(0.62 0.16 55);
+  --saffron: oklch(0.72 0.17 58);
+  --saffron-foreground: oklch(0.22 0.05 55);
+  --success: oklch(0.55 0.13 155);
+  --success-foreground: oklch(0.985 0.01 84);
+  --warning: oklch(0.75 0.14 78);
+  --warning-foreground: oklch(0.26 0.06 60);
+  --info: oklch(0.55 0.1 235);
+  --info-foreground: oklch(0.985 0.01 84);
+  --surface: oklch(0.96 0.018 84);
+  --surface-foreground: oklch(0.26 0.05 275);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.984 0.003 247.858);
+  --sidebar-foreground: oklch(0.129 0.042 264.695);
+  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.968 0.007 247.896);
+  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-border: oklch(0.929 0.013 255.508);
+  --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+.dark {
+  --background: oklch(0.18 0.03 275);
+  --foreground: oklch(0.965 0.012 84);
+  --card: oklch(0.235 0.038 275);
+  --card-foreground: oklch(0.965 0.012 84);
+  --popover: oklch(0.235 0.038 275);
+  --popover-foreground: oklch(0.965 0.012 84);
+  --primary: oklch(0.78 0.15 60);
+  --primary-foreground: oklch(0.2 0.045 60);
+  --secondary: oklch(0.29 0.04 275);
+  --secondary-foreground: oklch(0.965 0.012 84);
+  --muted: oklch(0.29 0.04 275);
+  --muted-foreground: oklch(0.76 0.025 84);
+  --accent: oklch(0.33 0.06 60);
+  --accent-foreground: oklch(0.93 0.05 78);
+  --destructive: oklch(0.65 0.18 25);
+  --destructive-foreground: oklch(0.985 0.01 84);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.72 0.17 58);
+  --saffron: oklch(0.78 0.16 60);
+  --saffron-foreground: oklch(0.2 0.045 60);
+  --success: oklch(0.68 0.14 155);
+  --success-foreground: oklch(0.16 0.03 155);
+  --warning: oklch(0.8 0.14 78);
+  --warning-foreground: oklch(0.22 0.05 60);
+  --info: oklch(0.7 0.11 235);
+  --info-foreground: oklch(0.16 0.03 235);
+  --surface: oklch(0.255 0.038 275);
+  --surface-foreground: oklch(0.965 0.012 84);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-accent: oklch(0.279 0.041 260.031);
+  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.551 0.027 264.364);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+}
+
+/* The listening halo around the microphone button. */
+@keyframes genindian-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--saffron) 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 28px color-mix(in oklch, var(--saffron) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--saffron) 0%, transparent);
+  }
+}
+
+@utility mic-pulse {
+  animation: genindian-pulse 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@utility paper-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, color-mix(in oklch, var(--foreground) 8%, transparent) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* --- Voice-first (Gemini-style) surface --- */
+@keyframes gi-sky {
+  0%, 100% { background-position: 50% 100%; }
+  50% { background-position: 50% 86%; }
+}
+
+@utility gemini-sky {
+  background-image: radial-gradient(
+    120% 70% at 50% 118%,
+    color-mix(in oklch, var(--info) 42%, transparent) 0%,
+    color-mix(in oklch, var(--info) 16%, transparent) 38%,
+    transparent 70%
+  );
+  background-size: 160% 160%;
+  background-repeat: no-repeat;
+  animation: gi-sky 9s ease-in-out infinite;
+}
+
+@keyframes gi-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(6deg); }
+}
+
+@utility spark-float {
+  animation: gi-float 4.5s ease-in-out infinite;
+}
+
+@keyframes gi-blob {
+  0%, 100% { border-radius: 46% 54% 52% 48% / 52% 46% 54% 48%; transform: scale(1); }
+  33% { border-radius: 58% 42% 40% 60% / 44% 58% 42% 56%; transform: scale(1.06); }
+  66% { border-radius: 40% 60% 58% 42% / 60% 40% 56% 44%; transform: scale(0.96); }
+}
+
+@utility voice-blob {
+  animation: gi-blob 4s ease-in-out infinite;
+}
+
+@keyframes gi-bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+@utility voice-bar {
+  animation: gi-bar 0.9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes gi-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@utility rise-in {
+  animation: gi-rise 0.35s ease-out both;
+}
+
+/* --- Glass morphism surfaces --- */
+@utility glass {
+  background-color: color-mix(in oklch, var(--card) 55%, transparent);
+  border: 1px solid color-mix(in oklch, var(--foreground) 12%, transparent);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    0 8px 32px -12px color-mix(in oklch, var(--foreground) 28%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--background) 60%, transparent);
+}
+
+@utility glass-strong {
+  background-color: color-mix(in oklch, var(--card) 72%, transparent);
+  border: 1px solid color-mix(in oklch, var(--foreground) 16%, transparent);
+  backdrop-filter: blur(26px) saturate(170%);
+  box-shadow:
+    0 18px 50px -18px color-mix(in oklch, var(--foreground) 38%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--background) 70%, transparent);
+}
+
+@utility glass-primary {
+  background-color: color-mix(in oklch, var(--primary) 78%, transparent);
+  border: 1px solid color-mix(in oklch, var(--background) 35%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 18px 50px -16px color-mix(in oklch, var(--primary) 65%, transparent);
+}
+
+/* --- Android Chrome / small-screen hardening --- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+/* Respect the notch / gesture bar on Android and iOS. */
+@utility safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+@utility safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+/* Dynamic viewport height: avoids the URL-bar jump on mobile Chrome. */
+@utility min-h-dvh-safe {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+@media (max-width: 640px) {
+  /* Comfortable touch targets everywhere without touching layout on desktop. */
+  button,
+  a[role="button"],
+  [role="button"],
+  select,
+  summary {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+
+  /* 16px inputs stop Android Chrome from zooming on focus. */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  /* Long scheme names and URLs must never widen the page. */
+  h1, h2, h3, p, li, span {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

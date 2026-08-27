@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "sdk_version": "0.26.1",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://vfanktoxqtrjstbovsgt.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "voice-aid-india",
+      "version": "0.1.0",
+      "title": "Voice Aid India"
+    },
+    "tools": [
+      {
+        "name": "search_schemes",
+        "title": "Search government schemes",
+        "description": "Search the ingested MyScheme government welfare scheme catalogue by keyword, category or state.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Free-text keywords, e.g. 'farmer loan' or 'widow pension'."
+            },
+            "state": {
+              "description": "Optional state name to filter by.",
+              "type": "string"
+            },
+            "limit": {
+              "description": "Maximum results to return (default 8, max 25).",
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "query"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "check_eligibility",
+        "title": "Check scheme eligibility",
+        "description": "Run the deterministic eligibility rules for a citizen profile and return matching schemes with a rule-by-rule verdict. Eligibility is decided by published scheme rules, never guessed.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "age": {
+              "description": "Age in years.",
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "gender": {
+              "type": "string",
+              "enum": [
+                "male",
+                "female",
+                "other"
+              ]
+            },
+            "occupation": {
+              "description": "Work or occupation, e.g. 'farmer'.",
+              "type": "string"
+            },
+            "annualIncome": {
+              "description": "Yearly family income in rupees.",
+              "type": "number"
+            },
+            "state": {
+              "type": "string"
+            },
+            "socialCategory": {
+              "type": "string",
+              "enum": [
+                "SC",
+                "ST",
+                "OBC",
+                "General",
+                "EWS",
+                "Minority"
+              ]
+            },
+            "needs": {
+              "description": "What help is needed, e.g. ['housing'].",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "limit": {
+              "description": "Maximum schemes to assess (default 10, max 25).",
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_my_conversations",
+        "title": "List my assistant conversations",
+        "description": "List the signed-in citizen's own GenIndian AI voice conversations, newest first, with the language and current status.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "limit": {
+              "description": "Maximum conversations to return (default 10, max 50).",
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_conversation_results",
+        "title": "Get matched schemes for a conversation",
+        "description": "Return the ranked scheme matches, eligibility verdicts and spoken transcript for one of the signed-in citizen's own conversations.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "conversationId": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "description": "Conversation id from list_my_conversations."
+            }
+          },
+          "required": [
+            "conversationId"
+          ]
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
